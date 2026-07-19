@@ -1,0 +1,32 @@
+{
+  "hall": "place_whisper_gallery",
+  "mode": "oneshot",
+  "at": "2026-07-19T05:34:28Z",
+  "files": [
+    "places/whisper_gallery/lexicon.py",
+    "places/whisper_gallery/chains.py",
+    "places/whisper_gallery/doors.py",
+    "places/whisper_gallery/mirror.py",
+    "places/whisper_gallery/place.py",
+    "places/whisper_gallery/__init__.py"
+  ],
+  "calls": [
+    {
+      "label": "oneshot place_whisper_gallery",
+      "seconds": 836.3,
+      "prompt_tokens": 2844,
+      "cached_tokens": 0,
+      "completion_tokens": 29482,
+      "cost_usd": 0.4508
+    },
+    {
+      "label": "repair place_whisper_gallery",
+      "seconds": 152.8,
+      "prompt_tokens": 6562,
+      "cached_tokens": 0,
+      "completion_tokens": 5722,
+      "cost_usd": 0.1055
+    }
+  ],
+  "total_cost_usd": 0.5563
+}

@@ -1,0 +1,21 @@
+{
+  "hall": "guild_duo",
+  "mode": "oneshot",
+  "at": "2026-07-18T22:10:10Z",
+  "files": [
+    "guilds/duo/guild.py",
+    "guilds/duo/tool.py",
+    "guilds/duo/__init__.py"
+  ],
+  "calls": [
+    {
+      "label": "oneshot guild_duo",
+      "seconds": 744.7,
+      "prompt_tokens": 2504,
+      "cached_tokens": 768,
+      "completion_tokens": 25970,
+      "cost_usd": 0.395
+    }
+  ],
+  "total_cost_usd": 0.395
+}

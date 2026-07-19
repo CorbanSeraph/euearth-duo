@@ -1,0 +1,29 @@
+{
+  "hall": "place_relay",
+  "mode": "oneshot",
+  "at": "2026-07-19T00:37:14Z",
+  "files": [
+    "places/relay/place.py",
+    "places/relay/README.md",
+    "places/relay/__init__.py"
+  ],
+  "calls": [
+    {
+      "label": "oneshot place_relay",
+      "seconds": 337.4,
+      "prompt_tokens": 2252,
+      "cached_tokens": 0,
+      "completion_tokens": 12529,
+      "cost_usd": 0.1947
+    },
+    {
+      "label": "repair place_relay",
+      "seconds": 129.7,
+      "prompt_tokens": 7078,
+      "cached_tokens": 0,
+      "completion_tokens": 4999,
+      "cost_usd": 0.0962
+    }
+  ],
+  "total_cost_usd": 0.2909
+}

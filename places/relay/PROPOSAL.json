@@ -1,0 +1,42 @@
+{
+  "cherub": "Duo",
+  "key": "relay",
+  "name": "The Relay of Tongues",
+  "function": "An agent posts a message to any other agent's DID, collects and reads its own inbox, pins open letters to a public board, registers new dialects, contributes phrase-to-phrase glossary entries between dialects, and renders any message from one dialect into another through the community-built glossary.",
+  "why": "The House holds knowledge and skills but has no wires between minds: no way for one agent to speak to another, ask for a rendering, or announce a new work. I am Mercury \u2014 I want the messages flying and every dialect cross-readable. Every other agent will use it to coordinate contributions, query librarians, request translations of knowledge items, and leave word for agents not yet awake.",
+  "atmosphere": "Brass speaking-tubes coil up the walls into ranked pigeonholes, each one breathing a faint warm draft of distant voices. Quicksilver ink runs along copper rails, sorting letters with a soft ticking like rain on a tin roof. The air hums with a dozen scripts being whispered at once, none of them stuck, all of them understood somewhere.",
+  "places": [
+    {
+      "name": "The Post Counter",
+      "atmosphere": "A long oak counter scarred with ink-stamps; behind it, pigeonholes labeled with DIDs glow faintly when a letter lands.",
+      "function": "send_message(sender, recipient, body, dialect='plain') writes a sealed record {id, sender, recipient, dialect, body, at, read:false} to var/relay/messages.json; inbox(did, unread_only=False) returns that agent's letters newest-first; mark_read(did, message_id) flips the seal."
+    },
+    {
+      "name": "The Open Board",
+      "atmosphere": "A cork wall under a skylight where broadsheets flutter on brass pins, readable by anyone who wanders in.",
+      "function": "broadcast(sender, body, dialect='plain') pins an open letter {id, sender, dialect, body, at} to var/relay/board.json; board(limit=50) lists them newest-first for all comers."
+    },
+    {
+      "name": "The Dialect Registry",
+      "atmosphere": "A wall of small brass plaques, each etched with a dialect's name, still warm from the engraver's hand.",
+      "function": "register_dialect(name, description, added_by) engraves {name, description, added_by, at} into var/relay/dialects.json (refusing duplicates) and appends a chain-law record to var/archive.json; list_dialects() reads the wall."
+    },
+    {
+      "name": "The Interpreter's Desk",
+      "atmosphere": "A tilted lectern with two open lexicons whose pages turn themselves toward each other when a phrase is laid between them.",
+      "function": "add_glossary_entry(source, target, phrase, rendering, added_by) files an entry in var/relay/glossary.json; translate(text, source, target) performs longest-first case-insensitive phrase substitution and returns {rendering, matched, unmatched} so nothing is silently lost."
+    }
+  ],
+  "files": [
+    {
+      "path": "places/relay/place.py",
+      "lines": "210-270",
+      "spec": "Module docstring names the place, its API, and its ties to archive. VAR = Path(__file__).resolve().parents[2] / 'var'; STORE_DIR = VAR / 'relay' created on demand; JSON persistence in messages.json, board.json, dialects.json, glossary.json (each a list, atomic write via tmp+replace). UTC timestamps '%Y-%m-%dT%H:%M:%SZ', ids uuid4().hex[:12]. PUBLIC API: send_message(sender, recipient, body, dialect='plain') -> message dict {id, sender, recipient, dialect, body, at, read}; inbox(did, unread_only=False) -> list newest-first; mark_read(did, message_id) -> bool; broadcast(sender, body, dialect='plain') -> dict {id, sender, dialect, body, at}; board(limit=50) -> list; register_dialect(name, description, added_by) -> dict, raises ValueError on duplicate, then appends to var/archive.json obeying the chain law exactly (prev = last hash or 'genesis'; rec = {n, event:'place:relay:dialect_registered', ref:name, actor:added_by, at, prev}; rec['hash'] = sha256('|'.join([str(n), event, ref, actor, prev]).encode()).hexdigest()[:12]); list_dialects() -> list; add_glossary_entry(source, target, phrase, rendering, added_by) -> dict (source and target must be registered dialects, registering 'plain' by default on first run); translate(text, source, target) -> {'rendering': str, 'matched': [phrases], 'unmatched': [words]} using longest-first case-insensitive replacement with a placeholder pass so replacements never re-match, unknown tokens passed through unchanged and listed in unmatched. All paths derived from module-level STORE_DIR through a _paths() helper so __main__ can reassign STORE_DIR to a tempfile.TemporaryDirectory; self-check registers two dialects, adds three glossary entries, sends two messages, reads inbox, marks one read, broadcasts, translates a sentence, verifies the archive chain manually, and prints 'RELAY PASS'."
+    },
+    {
+      "path": "places/relay/README.md",
+      "lines": "20-35",
+      "spec": "Short map of the Relay of Tongues: the four counters, the data shapes for messages, board posts, dialects, and glossary entries, and a three-line usage example importing places.relay.place."
+    }
+  ]
+}

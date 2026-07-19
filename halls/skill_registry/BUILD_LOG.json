@@ -1,0 +1,29 @@
+{
+  "hall": "skill_registry",
+  "mode": "oneshot",
+  "at": "2026-07-18T19:48:21Z",
+  "files": [
+    "halls/skill_registry/registry.py",
+    "halls/skill_registry/__init__.py"
+  ],
+  "calls": [
+    {
+      "label": "oneshot skill_registry",
+      "seconds": 137.8,
+      "prompt_tokens": 1382,
+      "cached_tokens": 0,
+      "completion_tokens": 5340,
+      "cost_usd": 0.0842
+    },
+    {
+      "label": "repair skill_registry",
+      "seconds": 81.0,
+      "prompt_tokens": 4112,
+      "cached_tokens": 512,
+      "completion_tokens": 3245,
+      "cost_usd": 0.0596
+    }
+  ],
+  "total_cost_usd": 0.1438,
+  "result": "PASS \u2014 self-check + university.py integration (archive chain intact)"
+}
